@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jTECH | Professional IT Learning Platform</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        /* --- PROFESSIONAL THEME VARIABLES --- */
+        :root {
+            --primary: #2563eb;       /* Royal Blue */
+            --primary-dark: #1e40af;
+            --secondary: #0f172a;     /* Slate 900 */
+            --accent: #38bdf8;        /* Sky Blue */
+            --success: #10b981;
+            --whatsapp: #25D366;      /* WhatsApp Green */
+            --warning: #f59e0b;
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255,255,255,0.08);
+            --glass: rgba(15, 23, 42, 0.85);
+            --shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+            --nav-height: 80px;
+        }
+
+        .light-mode {
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: rgba(0,0,0,0.08);
+            --glass: rgba(255, 255, 255, 0.9);
+            --shadow: 0 10px 30px -10px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: var(--nav-height);
+        }
+
+        /* --- FLOATING WHATSAPP BUTTON --- */
+        .floating-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 2000;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: pulse-green 2s infinite;
+        }
+        .floating-wa:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+        .floating-wa span {
+            position: absolute;
+            right: 70px;
+            background: white;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .floating-wa:hover span { opacity: 1; }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            transition: all 0.3s ease;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        .brand span { color: var(--primary); }
+        .brand i { color: var(--accent); font-size: 1.4rem; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-item { position: relative; }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover, .nav-link.active { color: var(--primary); }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .nav-tools {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* WhatsApp Button in Nav */
+        .btn-wa-nav {
+            background: var(--whatsapp);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            box-shadow: 0 2px 10px rgba(37, 211, 102, 0.3);
+        }
+        .btn-wa-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.5);
+            color: white;
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 220px;
+            transition: width 0.3s;
+        }
+        .search-wrapper:focus-within { width: 260px; }
+        
+        .search-wrapper input {
+            width: 100%;
+            padding: 8px 35px 8px 15px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: var(--bg-body);
+            color: var(--text-main);
+            outline: none;
+            font-size: 0.9rem;
+        }
+        .search-wrapper input:focus { border-color: var(--primary); }
+        
+        .search-wrapper i {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-icon:hover { background: rgba(37,99,235,0.1); color: var(--primary); }
+
+        .mobile-toggle { display: none; font-size: 1.5rem; color: var(--text-main); background: none; border: none; cursor: pointer; }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: var(--nav-height);
+            left: 0;
+            width: 100%;
+            height: calc(100vh - var(--nav-height));
+            background: var(--bg-card);
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 999;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border-left: 1px solid var(--border);
+        }
+        .mobile-menu.active { transform: translateX(0); }
+        .mobile-link {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+        }
+        .mobile-link i { color: var(--primary); }
+
+        /* --- LAYOUT & SECTIONS --- */
+        main { max-width: 1200px; margin: 0 auto; padding: 2rem; min-height: 80vh; }
+        .section { display: none; animation: fadeIn 0.5s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 4rem 1rem;
+            background: radial-gradient(circle at top, rgba(37,99,235,0.15), transparent);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-main), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p { color: var(--text-muted); font-size: 1.2rem; max-width: 600px; margin: 0 auto; }
+        .motto { color: var(--primary); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 0.9rem; margin-top: 15px; display: block;}
+
+        /* Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover { transform: translateY(-8px); box-shadow: var(--shadow); border-color: var(--primary); }
+        .card-icon {
+            width: 60px; height: 60px;
+            background: rgba(37,99,235,0.1);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        .card h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+        .card-meta {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.85rem; color: var(--text-muted);
+            border-top: 1px solid var(--border); padding-top: 1rem;
+        }
+        .badge { background: var(--primary); color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
+
+        /* Lesson */
+        .lesson-container { background: var(--bg-card); border-radius: 20px; border: 1px solid var(--border); overflow: hidden; }
+        .lesson-header {
+            padding: 2rem; border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;
+        }
+        .lesson-title-block h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .lesson-status { color: var(--success); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .lesson-body { padding: 2rem; }
+        
+        .media-section {
+            margin-bottom: 2.5rem; background: rgba(0,0,0,0.2);
+            border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+        }
+        .video-placeholder {
+            aspect-ratio: 16/9; background: #000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; color: white;
+        }
+        .play-btn {
+            width: 70px; height: 70px; background: var(--primary); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+            cursor: pointer; transition: 0.2s; box-shadow: 0 0 20px rgba(37,99,235,0.4);
+        }
+        .play-btn:hover { transform: scale(1.1); }
+        
+        .illustration-box {
+            width: 100%; height: 300px; background: var(--bg-body);
+            border-radius: 12px; margin: 1.5rem 0;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px dashed var(--border); color: var(--text-muted); font-style: italic;
+        }
+
+        .content-text { color: var(--text-muted); font-size: 1.05rem; line-height: 1.8; columns: 1; }
+        @media(min-width: 900px) { .content-text { columns: 2; column-gap: 3rem; } }
+        .content-text h4 { color: var(--text-main); font-size: 1.3rem; margin: 2rem 0 1rem; break-inside: avoid; }
+        .content-text p { margin-bottom: 1.2rem; break-inside: avoid; }
+        .content-text ul { margin-left: 1.5rem; margin-bottom: 1.5rem; }
+        .content-text li { margin-bottom: 0.5rem; }
+
+        .support-bar {
+            margin-top: 3rem; padding: 1.5rem;
+            background: rgba(37, 211, 102, 0.1); /* WhatsApp tint */
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+        }
+        .support-text { font-weight: 600; color: var(--whatsapp); display: flex; align-items: center; gap: 10px; }
+        .contact-btns { display: flex; gap: 10px; }
+        .btn {
+            padding: 10px 20px; border-radius: 8px; font-weight: 600;
+            text-decoration: none; display: flex; align-items: center; gap: 8px;
+            transition: 0.2s; font-size: 0.9rem;
+        }
+        .btn-wa { background: var(--whatsapp); color: white; }
+        .btn-email { background: var(--primary); color: white; }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        .back-nav {
+            margin-top: 2rem; display: inline-flex; align-items: center; gap: 8px;
+            color: var(--text-muted); cursor: pointer; font-weight: 600;
+        }
+        .back-nav:hover { color: var(--primary); }
+
+        /* Quiz */
+        .quiz-wrapper {
+            max-width: 800px; margin: 0 auto;
+            background: var(--bg-card); border-radius: 20px;
+            padding: 2rem; border: 1px solid var(--border);
+        }
+        .quiz-header {
+            display: flex; justify-content: space-between;
+            margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);
+        }
+        .progress-bar { width: 100%; height: 6px; background: var(--bg-body); border-radius: 3px; margin-bottom: 2rem; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s ease; }
+        .question-box { font-size: 1.3rem; font-weight: 600; margin-bottom: 1.5rem; }
+        .options-grid { display: grid; gap: 1rem; }
+        .option-item {
+            padding: 1rem; background: var(--bg-body); border: 1px solid var(--border);
+            border-radius: 8px; cursor: pointer; transition: 0.2s;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .option-item:hover { border-color: var(--primary); background: rgba(37,99,235,0.05); }
+        .option-item.selected { background: var(--primary); color: white; border-color: var(--primary); }
+        .quiz-actions { margin-top: 2rem; text-align: right; }
+        .btn-primary {
+            background: var(--primary); color: white; border: none;
+            padding: 12px 30px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer;
+        }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        footer {
+            text-align: center; padding: 3rem 0;
+            color: var(--text-muted); border-top: 1px solid var(--border); margin-top: 4rem;
+        }
+
+        @media (max-width: 900px) {
+            .nav-links, .search-wrapper { display: none; }
+            .mobile-toggle { display: block; }
+            .hero h1 { font-size: 2.2rem; }
+            .content-text { columns: 1; }
+            .floating-wa { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FLOATING WHATSAPP BUTTON (Always Visible) -->
+    <a href="https://wa.me/233534381128?text=Hello%20Joel,%20I%20need%20help%20with%20a%20lesson." class="floating-wa" target="_blank" title="Chat with Joel Akese">
+        <i class="fab fa-whatsapp"></i>
+        <span>Chat with Joel</span>
+    </a>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#" class="brand" onclick="showSection('home'); closeMobileMenu();">
+            <i class="fas fa-microchip"></i>
+            j<span>TECH</span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <ul class="nav-links">
+            <li class="nav-item"><a href="#" class="nav-link active" id="link-home" onclick="showSection('home')"><i class="fas fa-home"></i> Home</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" id="link-courses" onclick="showSection('home')"><i class="fas fa-book"></i> Courses</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" id="link-quiz" onclick="showSection('quiz')"><i class="fas fa-graduation-cap"></i> Quiz</a></li>
+        </ul>
+
+        <!-- Desktop Tools -->
+        <div class="nav-tools">
+            <!-- WhatsApp Button in Nav -->
+            <a href="https://wa.me/233534381128?text=Hello%20Joel,%20I%20have%20a%20question." class="btn-wa-nav" target="_blank">
+                <i class="fab fa-whatsapp"></i> Chat Support
+            </a>
+            
+            <button class="btn-icon" id="themeToggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+            <button class="mobile-toggle" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#" class="mobile-link" onclick="showSection('home'); closeMobileMenu()">
+            <span>Home</span> <i class="fas fa-chevron-right"></i>
+        </a>
+        <a href="#" class="mobile-link" onclick="showSection('home'); closeMobileMenu()">
+            <span>All Courses</span> <i class="fas fa-chevron-right"></i>
+        </a>
+        <a href="#" class="mobile-link" onclick="showSection('quiz'); closeMobileMenu()">
+            <span>Take Quiz</span> <i class="fas fa-chevron-right"></i>
+        </a>
+        <a href="https://wa.me/233534381128" class="mobile-link" style="color: var(--whatsapp);">
+            <span>Contact Joel (WhatsApp)</span> <i class="fab fa-whatsapp"></i>
+        </a>
+        <div style="margin-top: 20px; padding: 15px; background: var(--bg-body); border-radius: 8px;">
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Switch Theme:</p>
+            <button class="btn-icon" id="mobileThemeToggle" style="width: 100%; justify-content: flex-start; padding-left: 0; margin-top: 10px;">
+                <i class="fas fa-moon"></i> &nbsp; Toggle Light/Dark
+            </button>
+        </div>
+    </div>
+
+    <main>
+        <!-- HOME SECTION -->
+        <div id="home" class="section active">
+            <div class="hero">
+                <span class="motto">Code Your Future</span>
+                <h1>Master Information Technology</h1>
+                <p>Professional courses designed by Joel Akese. Interactive lessons, video demonstrations, and expert support.</p>
+                <div style="margin-top: 20px;">
+                    <a href="https://wa.me/233534381128" class="btn btn-wa" style="display: inline-flex; margin: 0 auto; width: fit-content;">
+                        <i class="fab fa-whatsapp"></i> Need Help? Chat Now
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid" id="modulesGrid">
+                <!-- Modules injected via JS -->
+            </div>
+        </div>
+
+        <!-- LESSON SECTION -->
+        <div id="lesson" class="section">
+            <div class="back-nav" onclick="showSection('home')">
+                <i class="fas fa-arrow-left"></i> Back to Courses
+            </div>
+            
+            <div class="lesson-container">
+                <div class="lesson-header">
+                    <div class="lesson-title-block">
+                        <h2 id="lTitle">Course Title</h2>
+                        <p style="color:var(--text-muted)" id="lDesc">Course description goes here.</p>
+                    </div>
+                    <div class="lesson-status">
+                        <i class="fas fa-check-circle"></i> Ready to Learn
+                    </div>
+                </div>
+
+                <div class="lesson-body">
+                    <!-- Video Section -->
+                    <div class="media-section">
+                        <div class="video-placeholder">
+                            <div class="play-btn"><i class="fas fa-play"></i></div>
+                            <p style="margin-top:15px; font-weight:600;">Video Demonstration</p>
+                            <small>Click to watch the tutorial for this topic</small>
+                        </div>
+                    </div>
+
+                    <!-- Illustration Section -->
+                    <div class="illustration-box">
+                        <i class="fas fa-image" style="margin-right:10px;"></i> 
+                        Topic Illustration / Diagram Placeholder
+                    </div>
+
+                    <!-- Long Form Content -->
+                    <div class="content-text" id="lContent">
+                        <!-- Dynamic Content Generated Here -->
+                    </div>
+
+                    <!-- Support Bar with Explicit Number -->
+                    <div class="support-bar">
+                        <div class="support-text">
+                            <i class="fas fa-headset"></i> 
+                            Stuck? Contact Instructor Joel:<br>
+                            <span style="font-size: 0.9rem; font-weight: normal; color: var(--text-muted);">
+                                <i class="fab fa-whatsapp"></i> 0534381128
+                            </span>
+                        </div>
+                        <div class="contact-btns">
+                            <a href="https://wa.me/233534381128" target="_blank" class="btn btn-wa">
+                                <i class="fab fa-whatsapp"></i> Chat Now
+                            </a>
+                            <a href="mailto:joelakese@example.com" class="btn btn-email">
+                                <i class="fas fa-envelope"></i> Email
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ SECTION -->
+        <div id="quiz" class="section">
+            <div class="hero">
+                <h1>Knowledge Assessment</h1>
+                <p>Test your understanding of the modules.</p>
+            </div>
+            
+            <div class="quiz-wrapper" id="quizActive">
+                <div class="quiz-header">
+                    <span><i class="far fa-clock"></i> <span id="timer">00:00</span></span>
+                    <span>Question <span id="qCurrent">1</span> of <span id="qTotal">10</span></span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+                
+                <div class="question-box" id="qText">Loading question...</div>
+                <div class="options-grid" id="qOptions"></div>
+                
+                <div class="quiz-actions">
+                    <button class="btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Next Question</button>
+                </div>
+            </div>
+
+            <div class="quiz-wrapper" id="quizResult" style="display:none; text-align:center;">
+                <i class="fas fa-trophy" style="font-size:4rem; color:var(--warning); margin-bottom:1rem;"></i>
+                <h2>Quiz Completed!</h2>
+                <p style="font-size:1.5rem; margin:1rem 0;">Your Score: <span id="finalScore" style="color:var(--primary); font-weight:bold;"></span></p>
+                <p id="feedbackMsg" style="color:var(--text-muted); margin-bottom:2rem;"></p>
+                <button class="btn-primary" onclick="resetQuiz()">Retake Quiz</button>
+                <button class="btn" style="background:var(--bg-body); color:var(--text-main); margin-top:10px;" onclick="showSection('home')">Back to Home</button>
+            </div>
+        </div>
+    </main>
+
+    <footer id="footer">
+        <p>&copy; 2009 jTECH Initiative. Designed by <strong>Joel Akese</strong>.</p>
+        <p style="font-size:0.8rem; margin-top:5px;">Oda, Ghana | Code Your Future</p>
+        <div style="margin-top: 15px; font-size: 1.2rem;">
+            <a href="https://wa.me/233534381128" style="color: var(--text-muted); margin: 0 10px;"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" style="color: var(--text-muted); margin: 0 10px;"><i class="fab fa-facebook"></i></a>
+            <a href="#" style="color: var(--text-muted); margin: 0 10px;"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p style="margin-top: 10px; font-size: 0.9rem; color: var(--whatsapp);">
+            <i class="fas fa-phone"></i> Direct Line: 0534381128
+        </p>
+    </footer>
+
+    <script>
+        // --- DATA CONFIGURATION ---
+        const modules = [
+            { id: 1, title: "Intro to Information Systems", desc: "Core components: Hardware, Software, Data, People.", icon: "fa-database" },
+            { id: 2, title: "Digital Technology", desc: "Evolution of digital tools and societal impact.", icon: "fa-globe" },
+            { id: 3, title: "Hardware Components", desc: "CPU, RAM, Motherboard, and Peripherals.", icon: "fa-microchip" },
+            { id: 4, title: "Storage Media", desc: "Primary vs Secondary storage, Cloud solutions.", icon: "fa-hdd" },
+            { id: 5, title: "Data Representation", desc: "Binary, Hexadecimal, ASCII, and Unicode.", icon: "fa-code" },
+            { id: 6, title: "Computer Software", desc: "System Software vs Application Software.", icon: "fa-laptop-code" },
+            { id: 7, title: "PC Maintenance", desc: "Troubleshooting, Cleaning, and OS Installation.", icon: "fa-tools" },
+            { id: 8, title: "ICT in Education", desc: "E-learning tools and digital classroom strategies.", icon: "fa-chalkboard-teacher" },
+            { id: 9, title: "Spreadsheet Applications", desc: "Advanced Excel formulas, Charts, and Pivot Tables.", icon: "fa-file-excel" },
+            { id: 10, title: "Data Processing", desc: "Batch, Real-time, and Distributed processing.", icon: "fa-server" },
+            { id: 11, title: "Programming Basics", desc: "Algorithms, Flowcharts, and Python Intro.", icon: "fa-terminal" },
+            { id: 12, title: "Desktop Publishing", desc: "Design principles using CorelDraw and InDesign.", icon: "fa-paint-brush" },
+            { id: 13, title: "Networking", desc: "LAN, WAN, IP Addressing, and Network Security.", icon: "fa-network-wired" },
+            { id: 14, title: "Web Design", desc: "HTML5, CSS3, and Responsive Design principles.", icon: "fa-browser" }
+        ];
+
+        const quizQuestions = [
+            { q: "What is the brain of the computer?", opts: ["RAM", "CPU", "HDD", "GPU"], ans: 1 },
+            { q: "Which memory is volatile?", opts: ["ROM", "Flash", "RAM", "SSD"], ans: 2 },
+            { q: "Binary consists of which digits?", opts: ["0-9", "1-2", "0-1", "A-F"], ans: 2 },
+            { q: "What does HTTP stand for?", opts: ["HyperText Transfer Protocol", "High Text Transfer Process", "HyperLink Tech Protocol", "None"], ans: 0 },
+            { q: "Which device connects networks?", opts: ["Monitor", "Router", "Mouse", "Speaker"], ans: 1 },
+            { q: "Excel files are saved as?", opts: [".docx", ".pptx", ".xlsx", ".pdf"], ans: 2 },
+            { q: "Python is a type of?", opts: ["Hardware", "OS", "Programming Language", "Browser"], ans: 2 },
+            { q: "1 Byte equals how many bits?", opts: ["4", "8", "16", "32"], ans: 1 }
+        ];
+
+        // --- STATE MANAGEMENT ---
+        let currentQuizIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+        let timerInterval;
+        let seconds = 0;
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderModules(modules);
+            setupTheme();
+            setupSearch();
+        });
+
+        // --- NAVIGATION LOGIC ---
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            if(id === 'home') {
+                document.getElementById('link-home')?.classList.add('active');
+                document.getElementById('link-courses')?.classList.add('active');
+            } else if (id === 'quiz') {
+                document.getElementById('link-quiz')?.classList.add('active');
+                startQuiz();
+            } else if (id === 'lesson') {
+                document.getElementById('link-courses')?.classList.add('active');
+            }
+
+            if(id === 'quiz' && document.getElementById('quizResult').style.display === 'none') {
+                startQuiz();
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.querySelector('.mobile-toggle i');
+            menu.classList.toggle('active');
+            if(menu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.querySelector('.mobile-toggle i');
+            menu.classList.remove('active');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+
+        // --- RENDER MODULES ---
+        function renderModules(list) {
+            const grid = document.getElementById('modulesGrid');
+            grid.innerHTML = '';
+            list.forEach(m => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => loadLesson(m.id);
+                card.innerHTML = `
+                    <div class="card-icon"><i class="fas ${m.icon}"></i></div>
+                    <h3>${m.title}</h3>
+                    <p>${m.desc}</p>
+                    <div class="card-meta">
+                        <span><i class="far fa-clock"></i> 45 Mins</span>
+                        <span class="badge">Start</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // --- LOAD LESSON CONTENT ---
+        function loadLesson(id) {
+            const mod = modules.find(m => m.id === id);
+            document.getElementById('lTitle').innerText = mod.title;
+            document.getElementById('lDesc').innerText = mod.desc;
+            
+            const contentDiv = document.getElementById('lContent');
+            contentDiv.innerHTML = generateLongContent(mod.title);
+            
+            showSection('lesson');
+        }
+
+        function generateLongContent(topic) {
+            let html = `
+                <h4>1. Introduction to ${topic}</h4>
+                <p>Welcome to this comprehensive module on <strong>${topic}</strong>. In today's digital age, understanding this concept is crucial for any IT professional. We will explore the fundamental definitions, historical context, and modern applications.</p>
+                <p>This topic forms the backbone of information technology infrastructure. Whether you are a student, a professional, or an enthusiast, mastering ${topic} will open doors to advanced technical capabilities.</p>
+                
+                <h4>2. Core Concepts and Terminologies</h4>
+                <p>Before diving deep, let us define the key terminologies associated with ${topic}. Understanding these terms is essential for effective communication in the tech industry.</p>
+                <ul>
+                    <li><strong>Definition A:</strong> The primary function and role within the system.</li>
+                    <li><strong>Definition B:</strong> How it interacts with other hardware or software components.</li>
+                    <li><strong>Definition C:</strong> Standard protocols and best practices.</li>
+                </ul>
+                <p>These concepts are not isolated; they work in tandem to create a robust ecosystem. For instance, when analyzing ${topic}, one must consider the input mechanisms, processing units, and output delivery methods.</p>
+
+                <h4>3. Technical Architecture</h4>
+                <p>The architecture of ${topic} is designed for efficiency and scalability. Modern implementations utilize layered approaches to ensure security and performance.</p>
+                <p>Key architectural components include the user interface layer, the business logic layer, and the data access layer. Each layer has specific responsibilities that contribute to the overall functionality.</p>
+                
+                <h4>4. Practical Applications</h4>
+                <p>In the real world, ${topic} is used extensively across various sectors including finance, healthcare, education, and entertainment.</p>
+                <p>For example, in the financial sector, these systems ensure secure transactions. In education, they facilitate e-learning platforms similar to the one you are using now.</p>
+
+                <h4>5. Advanced Implementation Strategies</h4>
+                <p>To implement ${topic} effectively, professionals follow a structured lifecycle: Planning, Analysis, Design, Implementation, and Maintenance.</p>
+                <p>During the design phase, engineers create detailed schematics. During implementation, coding and configuration take place. Maintenance ensures the system remains up-to-date with security patches.</p>
+
+                <h4>6. Challenges and Solutions</h4>
+                <p>Like any technology, ${topic} faces challenges such as compatibility issues, security vulnerabilities, and scalability limits.</p>
+                <p>However, modern solutions involve cloud integration, AI-driven monitoring, and automated backup systems to mitigate these risks.</p>
+
+                <h4>7. Future Trends</h4>
+                <p>The future of ${topic} looks promising with the integration of Artificial Intelligence and Machine Learning. We expect to see faster processing speeds and more intuitive user interfaces.</p>
+                <p>Staying updated with these trends is vital for career growth. Continuous learning through platforms like jTECH is the best way to stay ahead.</p>
+                
+                <h4>8. Summary and Key Takeaways</h4>
+                <p>In summary, ${topic} is a critical component of the IT landscape. By understanding its core principles, architecture, and applications, you are better equipped to solve complex technical problems.</p>
+                <p>Remember to practice regularly and utilize the support channels provided by Joel Akese if you encounter difficulties.</p>
+            `;
+            
+            for(let i=9; i<=20; i++) {
+                html += `
+                    <h4>${i}. Deep Dive: Aspect ${i}</h4>
+                    <p>Further exploration into ${topic} reveals nuanced details about aspect ${i}. This involves understanding the interplay between variables and environmental factors.</p>
+                    <p>Professionals often debate the best methodologies for this aspect, but consensus suggests a hybrid approach yields the best results.</p>
+                    <p>Case studies have shown that organizations implementing these strategies see a 30% increase in efficiency.</p>
+                `;
+            }
+            return html;
+        }
+
+        // --- SEARCH FUNCTION ---
+        function setupSearch() {
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                const filtered = modules.filter(m => 
+                    m.title.toLowerCase().includes(term) || 
+                    m.desc.toLowerCase().includes(term)
+                );
+                renderModules(filtered);
+            });
+        }
+
+        // --- THEME TOGGLE ---
+        function setupTheme() {
+            const btn = document.getElementById('themeToggle');
+            const mobileBtn = document.getElementById('mobileThemeToggle');
+            
+            function toggle() {
+                document.body.classList.toggle('light-mode');
+                const isLight = document.body.classList.contains('light-mode');
+                const iconClass = isLight ? 'fas fa-sun' : 'fas fa-moon';
+                
+                if(btn) btn.querySelector('i').className = iconClass;
+                if(mobileBtn) mobileBtn.querySelector('i').className = iconClass;
+            }
+
+            btn.addEventListener('click', toggle);
+            mobileBtn.addEventListener('click', toggle);
+        }
+
+        // --- QUIZ LOGIC ---
+        function startQuiz() {
+            currentQuizIndex = 0;
+            score = 0;
+            seconds = 0;
+            document.getElementById('quizActive').style.display = 'block';
+            document.getElementById('quizResult').style.display = 'none';
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                seconds++;
+                const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+                const secs = (seconds % 60).toString().padStart(2, '0');
+                document.getElementById('timer').innerText = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            const q = quizQuestions[currentQuizIndex];
+            document.getElementById('qText').innerText = q.q;
+            document.getElementById('qCurrent').innerText = currentQuizIndex + 1;
+            document.getElementById('qTotal').innerText = quizQuestions.length;
+            
+            const pct = ((currentQuizIndex) / quizQuestions.length) * 100;
+            document.getElementById('progFill').style.width = `${pct}%`;
+
+            const optsDiv = document.getElementById('qOptions');
+            optsDiv.innerHTML = '';
+            selectedOption = null;
+            document.getElementById('nextBtn').disabled = true;
+
+            q.opts.forEach((opt, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option-item';
+                div.innerHTML = `<i class="far fa-circle"></i> ${opt}`;
+                div.onclick = () => selectOption(div, idx);
+                optsDiv.appendChild(div);
+            });
+        }
+
+        function selectOption(el, idx) {
+            document.querySelectorAll('.option-item').forEach(i => {
+                i.classList.remove('selected');
+                i.querySelector('i').className = 'far fa-circle';
+            });
+            el.classList.add('selected');
+            el.querySelector('i').className = 'fas fa-dot-circle';
+            selectedOption = idx;
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (selectedOption === quizQuestions[currentQuizIndex].ans) {
+                score++;
+            }
+            currentQuizIndex++;
+            if (currentQuizIndex < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            document.getElementById('quizActive').style.display = 'none';
+            document.getElementById('quizResult').style.display = 'block';
+            document.getElementById('finalScore').innerText = `${score} / ${quizQuestions.length}`;
+            
+            const pct = (score / quizQuestions.length) * 100;
+            let msg = "";
+            if(pct === 100) msg = "Perfect Score! You are an IT Expert! 🏆";
+            else if(pct >= 70) msg = "Great job! You have a strong understanding. 👍";
+            else msg = "Keep practicing! Review the lessons and try again. 💪";
+            
+            document.getElementById('feedbackMsg').innerText = msg;
+        }
+
+        function resetQuiz() {
+            startQuiz();
+        }
+    </script>
+</body>
+</html>
+
